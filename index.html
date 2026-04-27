@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>工程師與設計師協作練習</title>
+    <style>
+        body {
+            font-family: "Roboto", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 50px;
+            background-color: #f5f5f5;
+        }
+
+        /* 圖片容器 */
+        .image-container {
+            width: 480px;
+            height: 240px;
+            background-color: #ddd;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid #ccc;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 按鈕樣式 (對應圖中 size: h22/R8) */
+        .action-button {
+            height: 22px;
+            border-radius: 8px;
+            background-color: #f0f0f0; /* 模擬圖中淡灰色 */
+            border: 1px solid #d2d2d2;
+            color: #212121;
+            font-size: 13px;
+            padding: 0 15px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .action-button:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* 隱藏的資訊區域 */
+        #info-panel {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background-color: white;
+            width: 480px;
+            display: none; /* 預設隱藏 */
+            font-size: 14px;
+            color: #707070;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="image-container">
+        <!-- 這裡可以使用任何佔位圖片 -->
+        <img src="https://placeholder.com" alt="設計圖範例圖片">
+    </div>
+
+    <!-- 練習中要求的按鈕 -->
+    <button class="action-button" onclick="toggleInfo()">查看詳細資訊</button>
+
+    <!-- 點擊後顯示的詳細資訊 -->
+    <div id="info-panel">
+        這裡顯示的是圖片的詳細資訊。在協作流程中，工程師會根據設計師提供的規格，精確地設定間距、圓角（Radius）與字體顏色。
+    </div>
+
+    <script>
+        function toggleInfo() {
+            var panel = document.getElementById("info-panel");
+            if (panel.style.display === "none" || panel.style.display === "") {
+                panel.style.display = "block";
+            } else {
+                panel.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
