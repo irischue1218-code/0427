@@ -6,54 +6,102 @@
     <style>
         body {
             font-family: "Microsoft JhengHei", sans-serif;
-            padding: 20px;
-            color: #212121;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+            background-color: #f4f4f9;
         }
 
-        .container {
+        /* 圖片容器 */
+        .image-card {
             width: 480px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
         }
 
-        /* 圖片樣式 */
         .dog-img {
             width: 100%;
             height: 240px;
             object-fit: cover;
-            border: 1px solid #ddd;
+            border-radius: 8px;
         }
 
-        /* 資訊區塊樣式 */
-        .info-section {
+        /* 按鈕樣式 (參考您原圖的 R8 圓角規格) */
+        .info-toggle-btn {
             margin-top: 15px;
-            padding: 15px;
-            background-color: #fcfcfc;
+            height: 32px;
+            padding: 0 20px;
+            border-radius: 8px;
+            border: 1px solid #007bff;
+            background-color: #007bff;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .info-toggle-btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* 資訊面板 (預設隱藏) */
+        #info-panel {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #fafafa;
             border: 1px solid #eee;
+            border-radius: 6px;
+            text-align: left;
             font-size: 14px;
             line-height: 1.8;
+            color: #444;
         }
 
-        .info-label {
+        .label {
             font-weight: bold;
-            color: #707070;
-            display: inline-block;
+            color: #111;
             width: 80px;
+            display: inline-block;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <!-- 狗狗圖片 -->
-    <img class="dog-img" src="https://placedog.net" alt="Cute Dog">
+<div class="image-card">
+    <!-- 直接看到的圖片 -->
+    <img class="dog-img" src="https://placedog.net" alt="可愛狗狗">
 
-    <!-- 圖片資訊 -->
-    <div class="info-section">
-        <div><span class="info-label">修改日期：</span>2024年3月20日 14:30</div>
-        <div><span class="info-label">類別：</span>JPEG 影像</div>
-        <div><span class="info-label">大小：</span>156 KB</div>
-        <div><span class="info-label">路徑：</span>C:\Users\Desktop\Images\cute_dog.jpg</div>
+    <!-- 點擊查看資訊的按鈕 -->
+    <button class="info-toggle-btn" onclick="toggleInfo()">查看詳細資訊</button>
+
+    <!-- 點擊後才跑出來的資訊 -->
+    <div id="info-panel">
+        <div><span class="label">修改日期：</span>2024年3月20日</div>
+        <div><span class="label">類別：</span>JPEG 影像檔案</div>
+        <div><span class="label">大小：</span>245 KB</div>
+        <div><span class="label">路徑：</span>C:\Photos\Pets\golden_retriever.jpg</div>
     </div>
 </div>
+
+<script>
+    function toggleInfo() {
+        var panel = document.getElementById("info-panel");
+        var btn = document.querySelector(".info-toggle-btn");
+        
+        if (panel.style.display === "none" || panel.style.display === "") {
+            panel.style.display = "block";
+            btn.textContent = "隱藏詳細資訊";
+        } else {
+            panel.style.display = "none";
+            btn.textContent = "查看詳細資訊";
+        }
+    }
+</script>
 
 </body>
 </html>
